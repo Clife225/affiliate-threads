@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Affiliate Threads 授權回呼</title></head><body style="font:18px/1.7 system-ui,sans-serif;max-width:650px;margin:50px auto;padding:20px"><h1>Affiliate Threads 授權回呼</h1><p>若你剛才透過本機工作台啟動授權，請按下方按鈕，將回傳網址貼回工作台的 OAuth 欄位。不要將網址傳給其他人或截圖。</p><button id="copy" type="button">複製授權回傳網址</button><p id="status" role="status"></p><p>若複製失敗，可先按 Ctrl+L、Ctrl+C 複製網址。完成交換後關閉此頁並清空剪貼簿。</p><p>此靜態頁面不會交換 Token，不包含 App Secret，不向其他網站發送資料。GitHub Pages 作為網站託管服務可能處理請求網址及連線紀錄。</p><script>
+const original = location.href;
+const query = new URL(original).searchParams;
+const status = document.getElementById('status');
+const button = document.getElementById('copy');
+if (!query.has('code') || !query.has('state')) {button.disabled=true; status.textContent='尚未收到完整授權回呼，請從本機工作台開始。';}
+button.addEventListener('click', async () => {try {await navigator.clipboard.writeText(original);history.replaceState(null,'',location.pathname);status.textContent='已複製，請回到工作台貼上並交換 Token。';} catch(e) {status.textContent='複製失敗，請用 Ctrl+L、Ctrl+C。';}});
+</script></body></html>
